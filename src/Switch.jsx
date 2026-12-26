@@ -1,25 +1,9 @@
-import React from 'react';
-
-const Switch = ({ isOn, handleToggle, labelLeft, labelRight }) => {
-  return (
-    <>
-      <span className="label">{labelLeft}</span>
-      <input
-        checked={isOn}
-        onChange={handleToggle}
-        className="react-switch-checkbox"
-        id={`react-switch-new`}
-        type="checkbox"
-      />
-      <label
-        className="react-switch-label"
-        htmlFor={`react-switch-new`}
-      >
-        <span className={`react-switch-button`} />
-      </label>
-      <span className="label">{labelRight}</span>
-    </>
-  );
-};
+const Switch = ({ isOn, handleToggle, labelLeft, labelRight }) => (
+  <label className="switch">
+    <span aria-hidden="true">{labelLeft}</span>
+    <input type="checkbox" role="switch" checked={isOn} onChange={handleToggle} aria-label={`Show temperatures in ${labelRight}`} />
+    <span aria-hidden="true">{labelRight}</span>
+  </label>
+);
 
 export default Switch;
